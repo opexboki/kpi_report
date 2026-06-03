@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BOKI GROUP — Фінансовий звіт CD · 05.2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+:root{
+  --bg:#080a0e;--s1:#0e1118;--s2:#131720;--card:#161b26;--card2:#1c2230;
+  --br:#1e2535;--br2:#252d40;
+  --tx:#dde3f0;--mu:#5a6480;--di:#374055;
+  --gold:#c8a96e;--gold2:#e8c98e;--gn:#5ecb8f;--rd:#e06b6b;--bl:#5b9dd9;--pu:#9b7fd9;--cy:#4ecbcb;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --font-body:'Manrope',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--font-body);font-size:13px;min-height:100vh;
+  background-image:radial-gradient(ellipse 80% 40% at 50% -10%,rgba(200,169,110,.06) 0%,transparent 70%)}
+
+/* HEADER */
+.rpt-header{
+  border-bottom:1px solid var(--br);background:var(--s1);padding:20px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 0 rgba(200,169,110,.08);
+}
+.rh-left{display:flex;align-items:center;gap:20px}
+.logo{font-family:var(--font-display);font-size:28px;letter-spacing:.12em;color:var(--gold);line-height:1}
+.logo-sub{font-size:10px;color:var(--mu);font-family:var(--font-mono);letter-spacing:.12em;margin-top:3px}
+.rh-badge{
+  background:rgba(200,169,110,.08);border:1px solid rgba(200,169,110,.2);
+  padding:5px 12px;border-radius:20px;font-size:10px;font-family:var(--font-mono);
+  color:var(--gold);letter-spacing:.08em
+}
+.rh-btns{display:flex;gap:7px}
+.rbtn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;border:1px solid;
+  font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;background:none;font-family:var(--font-body)}
+.rbtn-save{border-color:rgba(94,203,143,.35);color:var(--gn)}
+.rbtn-save:hover{background:rgba(94,203,143,.12)}
+.rbtn-pdf{border-color:rgba(200,169,110,.35);color:var(--gold)}
+.rbtn-pdf:hover{background:rgba(200,169,110,.12)}
+.rbtn-rst{border-color:rgba(224,107,107,.25);color:var(--rd)}
+.rbtn-rst:hover{background:rgba(224,107,107,.1)}
+.rbtn-share{border-color:rgba(91,157,217,.35);color:var(--bl)}
+.rbtn-share:hover{background:rgba(91,157,217,.12)}
+#savedMsg{font-size:10px;color:var(--gn);font-family:var(--font-mono);opacity:0;transition:opacity .3s}
+#savedMsg.on{opacity:1}
+
+/* LAYOUT */
+.wrap{max-width:1440px;margin:0 auto;padding:28px 28px 60px}
+.sec{margin-bottom:32px}
+.sec-title{
+  font-family:var(--font-display);font-size:22px;letter-spacing:.1em;
+  color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px
+}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,169,110,.3),transparent)}
+.sec-num{font-size:11px;color:var(--mu);font-family:var(--font-mono);margin-right:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--br);border-radius:12px;overflow:hidden}
+.card-pad{padding:18px 20px}
+.card-title{font-size:9px;font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+
+/* KPI CARDS */
+.kpi-card{padding:18px 20px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.kpi-label{font-size:9px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.kpi-val{font-family:var(--font-display);font-size:34px;letter-spacing:.04em;line-height:1;margin-bottom:4px}
+.kpi-sub{font-size:10px;color:var(--mu);font-family:var(--font-mono)}
+.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;font-family:var(--font-mono);padding:2px 7px;border-radius:10px;margin-top:6px}
+.delta-up{background:rgba(94,203,143,.12);color:var(--gn)}
+.delta-dn{background:rgba(224,107,107,.12);color:var(--rd)}
+.kpi-spark{position:absolute;bottom:0;right:0;opacity:.25}
+
+/* INPUTS */
+.inp{background:rgba(255,255,255,.04);border:1px solid var(--br2);border-radius:6px;
+  color:var(--gold);font-family:var(--font-mono);font-size:12px;font-weight:500;
+  text-align:right;padding:5px 9px;outline:none;transition:border-color .15s;
+  -moz-appearance:textfield;width:100%}
+.inp::-webkit-inner-spin-button,.inp::-webkit-outer-spin-button{-webkit-appearance:none}
+.inp:focus{border-color:rgba(200,169,110,.5)}
+.inp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.inp-row:last-child{border-bottom:none}
+.inp-label{font-size:11px;color:#8a93b0;flex:1}
+.inp-box{width:110px;flex-shrink:0}
+.calc-val{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--gn);text-align:right;min-width:110px}
+
+/* SVG CHARTS */
+svg.chart{width:100%;overflow:visible;display:block}
+.chart-wrap{padding:16px 20px}
+.chart-title{font-size:9px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:12px}
+
+/* SCENARIO TABS */
+.tabs{display:flex;gap:4px;margin-bottom:12px}
+.tab{padding:5px 12px;border-radius:5px;font-size:10px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:all .15s;font-family:var(--font-mono)}
+.tab.active{border-color:currentColor}
+
+/* TABLE */
+.rtable{width:100%;border-collapse:collapse;font-size:12px}
+.rtable th{text-align:left;padding:8px 12px;font-size:9px;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);border-bottom:1px solid var(--br2);white-space:nowrap}
+.rtable th:not(:first-child){text-align:right}
+.rtable td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.rtable td:not(:first-child){text-align:right;font-family:var(--font-mono);font-size:11px}
+.rtable tr:hover td{background:rgba(255,255,255,.02)}
+.rtable tr.total td{border-top:1px solid var(--br2);font-weight:700;color:var(--gold)}
+.roi-bar{height:5px;border-radius:3px;background:var(--br2);margin-top:4px;overflow:hidden}
+.roi-fill{height:100%;border-radius:3px;transition:width .6s}
+
+/* BREAKEVEN LEGEND */
+.be-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.be-li{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--mu);font-family:var(--font-mono)}
+.be-dot{width:20px;height:2px;border-radius:1px;flex-shrink:0}
+
+/* UNIT ECO CARDS */
+.ue-card{padding:14px 16px;border-radius:10px;background:var(--card2);border:1px solid var(--br)}
+.ue-title{font-size:9px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.ue-val{font-family:var(--font-display);font-size:28px;letter-spacing:.05em;line-height:1;margin-bottom:3px}
+.ue-sub{font-size:10px;color:var(--mu)}
+.ue-bar{height:4px;border-radius:2px;background:var(--br2);margin-top:8px;overflow:hidden}
+.ue-fill{height:100%;border-radius:2px}
+
+/* MISC */
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:9px;font-family:var(--font-mono);font-weight:500;letter-spacing:.06em}
+.tag-gn{background:rgba(94,203,143,.12);color:var(--gn)}
+.tag-rd{background:rgba(224,107,107,.12);color:var(--rd)}
+.tag-bl{background:rgba(91,157,217,.12);color:var(--bl)}
+.tag-au{background:rgba(200,169,110,.12);color:var(--gold)}
+.divider{height:1px;background:var(--br);margin:24px 0}
+
+::-webkit-scrollbar{width:5px;height:5px}
+.dept-input-label{font-size:9px;font-family:var(--font-mono);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+/* CAPEX INPUTS */
+.ci{background:rgba(255,255,255,.04);border:1px solid var(--br2);border-radius:5px;
+  color:var(--tx);font-family:var(--font-body);font-size:12px;padding:4px 7px;
+  outline:none;width:100%;transition:border-color .15s}
+.ci:focus{border-color:rgba(200,169,110,.5);color:var(--gold)}
+.ci-num{text-align:right;font-family:var(--font-mono);color:var(--gold)}
+.ci-num:focus{color:var(--gold)}
+select.ci{cursor:pointer}
+.ci::-webkit-inner-spin-button,.ci::-webkit-outer-spin-button{-webkit-appearance:none}
+.ci{-moz-appearance:textfield}
+.del-btn{background:rgba(224,107,107,.1);border:1px solid rgba(224,107,107,.25);
+  color:var(--rd);border-radius:4px;cursor:pointer;padding:3px 7px;font-size:12px;
+  transition:background .15s;line-height:1}
+.del-btn:hover{background:rgba(224,107,107,.25)}
+.capex-calc{font-family:var(--font-mono);font-size:11px;color:var(--mu);text-align:right}
+.capex-roi-pos{color:var(--gn)}
+.capex-roi-mid{color:var(--gold)}
+.capex-roi-neg{color:var(--rd)}
+
+::-webkit-scrollbar-thumb{background:var(--br2);border-radius:3px}
+
+@media print{
+  .rh-btns,#savedMsg{display:none!important}
+  .rpt-header{position:static!important}
+  body{background:#fff!important;color:#111!important}
+  .card,.ue-card{background:#fff!important;border-color:#ccc!important;break-inside:avoid}
+  .kpi-val,.ue-val,.calc-val{color:#1a7a3a!important}
+  .sec-title,.kpi-val{color:#7a5a2a!important}
+  svg text{fill:#111!important}
+  .rtable td,.rtable th{color:#333!important}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════════════════════ -->
+<div class="rpt-header">
+  <div class="rh-left">
+    <div>
+      <div class="logo">BOKI GROUP</div>
+      <div class="logo-sub">COMMERCIAL DIRECTOR REPORT</div>
+    </div>
+    <div class="rh-badge" id="reportPeriod">ТРАВЕНЬ 2026 — ФАКТ + ПРОГНОЗ 12М</div>
+  </div>
+  <div class="rh-btns">
+    <span id="savedMsg">✓ збережено</span>
+    <button class="rbtn rbtn-save" onclick="saveData()">💾 Зберегти</button>
+    <button class="rbtn rbtn-share" onclick="shareURL()" title="Скопіювати посилання з даними">📥 Ярлик</button>
+    <button class="rbtn rbtn-pdf"  onclick="window.print()">📄 PDF</button>
+    <button class="rbtn rbtn-rst"  onclick="resetData()">↺</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═══ INPUTS BLOCK ═════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">00</span> ВХІДНІ ПАРАМЕТРИ</div>
+  <div class="g3">
+    <div class="card card-pad">
+      <div class="card-title">Виручка та прибуток</div>
+      <div class="inp-row"><span class="inp-label">Виручка / місяць (zł)</span><div class="inp-box"><input class="inp" type="number" id="i_rev" value="434783" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Чистий прибуток / місяць (zł)</span><div class="inp-box"><input class="inp" type="number" id="i_profit" value="100000" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Середній чек (zł)</span><div class="inp-box"><input class="inp" type="number" id="i_deal" value="25000" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Угод на місяць</span><div class="inp-box"><input class="inp" type="number" id="i_deals" value="17" oninput="run()"></div></div>
+    </div>
+    <div class="card card-pad">
+      <div class="card-title">Структура витрат</div>
+      <div class="inp-row"><span class="inp-label">Закупка / COGS (% від виручки)</span><div class="inp-box"><input class="inp" type="number" id="i_cogs_p" value="45" step="0.1" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Постійні витрати (zł/міс)</span><div class="inp-box"><input class="inp" type="number" id="i_fixed" value="34000" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Продажі (% від виручки)</span><div class="inp-box"><input class="inp" type="number" id="i_sales_p" value="12" step="0.1" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Обслуговування (% від виручки)</span><div class="inp-box"><input class="inp" type="number" id="i_svc_p" value="12" step="0.1" oninput="run()"></div></div>
+    </div>
+    <div class="card card-pad">
+      <div class="card-title">Прогноз та воронка</div>
+      <div class="inp-row"><span class="inp-label">Зростання виручки / міс (%)</span><div class="inp-box"><input class="inp" type="number" id="i_growth" value="5" step="0.5" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Ліди / місяць</span><div class="inp-box"><input class="inp" type="number" id="i_leads" value="1700" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Конверсія в оплату (%)</span><div class="inp-box"><input class="inp" type="number" id="i_conv" value="1" step="0.1" oninput="run()"></div></div>
+      <div class="inp-row"><span class="inp-label">Ринкова ставка дисконту (%)</span><div class="inp-box"><input class="inp" type="number" id="i_disc" value="12" step="1" oninput="run()"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ KPI ═══════════════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">01</span> KPI — ПОТОЧНИЙ МІСЯЦЬ</div>
+  <div class="g4">
+    <div class="card kpi-card" style="--kc:var(--gold)">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      <div class="kpi-label">Виручка</div>
+      <div class="kpi-val" id="k_rev" style="color:var(--gold)">434 783</div>
+      <div class="kpi-sub">zł / місяць</div>
+      <div class="kpi-delta delta-up" id="k_rev_yr">↑ 5 217 391 zł/рік</div>
+    </div>
+    <div class="card kpi-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gn),transparent)"></div>
+      <div class="kpi-label">Чистий прибуток</div>
+      <div class="kpi-val" id="k_profit" style="color:var(--gn)">100 000</div>
+      <div class="kpi-sub">zł / місяць</div>
+      <div class="kpi-delta delta-up" id="k_margin">↑ Маржа 23.0%</div>
+    </div>
+    <div class="card kpi-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--bl),transparent)"></div>
+      <div class="kpi-label">Валовий прибуток</div>
+      <div class="kpi-val" id="k_gross" style="color:var(--bl)">239 131</div>
+      <div class="kpi-sub">zł / місяць</div>
+      <div class="kpi-delta delta-up" id="k_gm">↑ Gross margin 55.0%</div>
+    </div>
+    <div class="card kpi-card">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cy),transparent)"></div>
+      <div class="kpi-label">Угоди / Ліди</div>
+      <div class="kpi-val" id="k_deals" style="color:var(--cy)">17</div>
+      <div class="kpi-sub">угод / місяць</div>
+      <div class="kpi-delta delta-up" id="k_cac">CAC 3 115 zł</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WATERFALL ══════════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">02</span> WATERFALL — КУДИ ЙДУТЬ ГРОШІ</div>
+  <!-- Dept inputs -->
+  <div class="card card-pad" style="margin-bottom:12px">
+    <div class="card-title" style="margin-bottom:10px">Редагуй витрати — waterfall оновлюється одразу</div>
+    <div class="g3" style="gap:10px">
+      <div>
+        <div class="dept-input-label" style="color:#e06b6b">COGS — Закупівля</div>
+        <div class="inp-row"><span class="inp-label">% від виручки</span><div class="inp-box"><input class="inp" type="number" id="d_cogs_p" value="45" step="0.5" oninput="syncFromDept()"></div></div>
+        <div class="inp-row"><span class="inp-label">Сума zł/міс</span><div class="inp-box"><span class="calc-val" id="d_cogs_a">195 652</span></div></div>
+      </div>
+      <div>
+        <div class="dept-input-label" style="color:#9b7fd9">Постійні витрати</div>
+        <div class="inp-row"><span class="inp-label">zł/місяць (абсолют)</span><div class="inp-box"><input class="inp" type="number" id="d_fixed" value="34000" oninput="syncFromDept()"></div></div>
+        <div class="inp-row"><span class="inp-label">% від виручки</span><div class="inp-box"><span class="calc-val" id="d_fixed_p">7.8%</span></div></div>
+      </div>
+      <div>
+        <div class="dept-input-label" style="color:#e8a84a">Відділ продажів</div>
+        <div class="inp-row"><span class="inp-label">% від виручки</span><div class="inp-box"><input class="inp" type="number" id="d_sales_p" value="12" step="0.5" oninput="syncFromDept()"></div></div>
+        <div class="inp-row"><span class="inp-label">Сума zł/міс</span><div class="inp-box"><span class="calc-val" id="d_sales_a">52 174</span></div></div>
+      </div>
+      <div>
+        <div class="dept-input-label" style="color:#4ecbcb">Обслуговування</div>
+        <div class="inp-row"><span class="inp-label">% від виручки</span><div class="inp-box"><input class="inp" type="number" id="d_svc_p" value="12" step="0.5" oninput="syncFromDept()"></div></div>
+        <div class="inp-row"><span class="inp-label">Сума zł/міс</span><div class="inp-box"><span class="calc-val" id="d_svc_a">52 174</span></div></div>
+      </div>
+      <div>
+        <div class="dept-input-label" style="color:#7ecb8f">Маркетинг</div>
+        <div class="inp-row"><span class="inp-label">zł/місяць (абсолют)</span><div class="inp-box"><input class="inp" type="number" id="d_mkt_a" value="783" oninput="syncFromDept()"></div></div>
+        <div class="inp-row"><span class="inp-label">% від виручки</span><div class="inp-box"><span class="calc-val" id="d_mkt_p">0.2%</span></div></div>
+      </div>
+      <div>
+        <div class="dept-input-label" style="color:#5ecb8f">Прибуток</div>
+        <div class="inp-row"><span class="inp-label">Розрахунковий</span><div class="inp-box"><span class="calc-val" id="d_profit_a">100 000</span></div></div>
+        <div class="inp-row"><span class="inp-label">Маржа %</span><div class="inp-box"><span class="calc-val" id="d_margin_p">23.0%</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chart-wrap">
+      <div class="chart-title">Декомпозиція виручки → чистий прибуток (zł/місяць)</div>
+      <svg id="wfSvg" class="chart" viewBox="0 0 860 260"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OPEX ═══════════════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">03</span> OPEX — СТРУКТУРА ОПЕРАЦІЙНИХ ВИТРАТ</div>
+  <div class="g2">
+    <div class="card">
+      <div class="chart-wrap">
+        <div class="chart-title">Розподіл витрат (zł/місяць)</div>
+        <svg id="opexBarSvg" class="chart" viewBox="0 0 380 240"></svg>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <div class="card-title">Деталізація OPEX</div>
+      <div id="opexDetail"></div>
+      <div class="divider" style="margin:14px 0"></div>
+      <div class="card-title">OPEX vs Виручка</div>
+      <svg id="opexDonutSvg" class="chart" viewBox="0 0 280 160" style="max-width:280px;margin:0 auto;display:block"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MARGIN DYNAMICS ════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">04</span> ДИНАМІКА МАРЖІ — ПРОГНОЗ 12 МІСЯЦІВ</div>
+  <div class="card">
+    <div class="chart-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div class="chart-title" style="margin-bottom:0">Виручка та чистий прибуток (zł) · сценарії зростання</div>
+        <div class="tabs">
+          <div class="tab active" id="tab_base" style="color:var(--gold)" onclick="setScen('base')">BASE +5%</div>
+          <div class="tab" id="tab_opt" style="color:var(--gn)" onclick="setScen('opt')">OPT +8%</div>
+          <div class="tab" id="tab_con" style="color:var(--rd)" onclick="setScen('con')">CONS +2%</div>
+        </div>
+      </div>
+      <svg id="marginSvg" class="chart" viewBox="0 0 860 300"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BREAKEVEN ══════════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">05</span> ТОЧКА БЕЗЗБИТКОВОСТІ</div>
+  <div class="g2">
+    <div class="card">
+      <div class="chart-wrap">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <span class="chart-title" style="margin-bottom:0">Breakeven analysis (zł)</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:9px;color:var(--mu);font-family:var(--font-mono)">Команди:</span>
+            <div class="tabs" style="margin-bottom:0">
+              <div class="tab active" id="tab_fc_fixed" style="color:var(--gn);font-size:9px;padding:3px 9px"
+                onclick="setCostModel('fixed')" title="Зарплати = ПОСТІЙНІ">FC</div>
+              <div class="tab" id="tab_fc_var" style="color:var(--gold);font-size:9px;padding:3px 9px"
+                onclick="setCostModel('var')" title="Зарплати = ЗМІННІ">VC</div>
+            </div>
+            <span style="font-size:9px;color:var(--mu);font-family:var(--font-mono)">DOL =</span>
+            <span id="dol_badge" style="font-size:11px;font-weight:700;font-family:var(--font-mono);color:var(--gn)">2.39x</span>
+          </div>
+        </div>
+        <div class="be-legend">
+          <div class="be-li"><div class="be-dot" style="background:var(--rd)"></div>Постійні витрати (overhead)</div>
+          <div class="be-li"><div class="be-dot" style="background:var(--mu)"></div>Змінні + Постійні (total cost)</div>
+          <div class="be-li"><div class="be-dot" style="background:var(--gold)"></div>Виручка</div>
+          <div class="be-li"><div class="be-dot" style="background:var(--gn);width:10px;height:10px;border-radius:50%"></div>Поточний стан</div>
+        </div>
+        <svg id="beSvg" class="chart" viewBox="0 0 460 240"></svg>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <div class="card-title">Ключові показники BE</div>
+      <div id="beStats"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CAPEX ══════════════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">06</span> CAPEX — ІНВЕСТИЦІЇ ТА ROI</div>
+  <div class="card card-pad">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+      <div class="card-title" style="margin-bottom:0">Редагуй рядки — всі показники перераховуються автоматично</div>
+      <button class="rbtn rbtn-save" onclick="addCapexRow()" style="font-size:11px;padding:5px 12px">+ Додати рядок</button>
+    </div>
+    <div style="overflow-x:auto">
+    <table class="rtable" id="capexTable">
+      <thead>
+        <tr>
+          <th style="min-width:180px">Назва інвестиції</th>
+          <th style="min-width:110px">Сума (zł)</th>
+          <th style="min-width:80px">Років</th>
+          <th style="min-width:90px">zł/міс</th>
+          <th style="min-width:130px">Вплив на виручку</th>
+          <th style="min-width:80px">ROI</th>
+          <th style="min-width:90px">Payback</th>
+          <th style="min-width:90px">Статус</th>
+          <th style="width:32px"></th>
+        </tr>
+      </thead>
+      <tbody id="capexBody"></tbody>
+      <tfoot>
+        <tr class="total">
+          <td>РАЗОМ CAPEX</td>
+          <td id="capex_total_sum"></td>
+          <td></td>
+          <td id="capex_total_mo"></td>
+          <td id="capex_total_rev"></td>
+          <td id="capex_total_roi" style="color:var(--gn)"></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+    <div id="capexRoiChart" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<!-- ═══ UNIT ECONOMICS ══════════════════════════════════════════════════════ -->
+<div class="sec">
+  <div class="sec-title"><span class="sec-num">07</span> UNIT ECONOMICS</div>
+
+  <!-- Inputs panel -->
+  <div class="card card-pad" style="margin-bottom:14px">
+    <div class="g3" style="gap:0 20px">
+
+      <div>
+        <div class="dept-input-label" style="color:#e06b6b;margin-bottom:8px">CAC — Вартість залучення клієнта</div>
+        <div class="inp-row"><span class="inp-label">Маркетинг + Продажі (авто)</span><div class="inp-box"><span class="calc-val" id="ue_cac_auto">3 115</span></div></div>
+        <div class="inp-row"><span class="inp-label">Нових клієнтів / місяць</span><div class="inp-box"><input class="inp" type="number" id="ue_new_clients" value="8" min="1" oninput="run()"></div></div>
+        <div class="inp-row"><span class="inp-label">CAC = (Мкт+Прод) / Нових клієнтів</span><div class="inp-box"><span class="calc-val" id="ue_cac_real">6 620</span></div></div>
+      </div>
+
+      <div>
+        <div class="dept-input-label" style="color:#c8a96e;margin-bottom:8px">LTV — Довічна цінність клієнта</div>
+        <div class="inp-row"><span class="inp-label">Угод за весь час (avg)</span><div class="inp-box"><input class="inp" type="number" id="ue_deals_lifetime" value="2.5" step="0.5" min="1" oninput="run()"></div></div>
+        <div class="inp-row"><span class="inp-label">Повернення клієнтів %</span><div class="inp-box"><input class="inp" type="number" id="ue_retention" value="40" step="5" oninput="run()"></div></div>
+        <div class="inp-row"><span class="inp-label">LTV (gross) = Gross/Deal × Кількість</span><div class="inp-box"><span class="calc-val" id="ue_ltv_show">34 375</span></div></div>
+      </div>
+
+      <div>
+        <div class="dept-input-label" style="color:#4ecbcb;margin-bottom:8px">Команда — структура</div>
+        <div class="inp-row"><span class="inp-label">Продажі (чол.)</span><div class="inp-box"><input class="inp" type="number" id="ue_team_sales" value="3" min="0" oninput="run()"></div></div>
+        <div class="inp-row"><span class="inp-label">Монтаж / Виконання (чол.)</span><div class="inp-box"><input class="inp" type="number" id="ue_team_exec" value="3" min="0" oninput="run()"></div></div>
+        <div class="inp-row"><span class="inp-label">Маркетинг (чол.)</span><div class="inp-box"><input class="inp" type="number" id="ue_team_mkt" value="2" min="0" oninput="run()"></div></div>
+        <div class="inp-row"><span class="inp-label">Адмін / Офіс (чол.)</span><div class="inp-box"><input class="inp" type="number" id="ue_team_admin" value="2" min="0" oninput="run()"></div></div>
+        <div class="inp-row" style="background:rgba(200,169,110,.06)"><span class="inp-label" style="font-weight:700">Всього в компанії</span><div class="inp-box"><span class="calc-val" id="ue_team_total" style="color:var(--gold)">10</span></div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="ueGrid" class="g4"></div>
+  <div class="g2" style="margin-top:16px">
+    <div class="card">
+      <div class="chart-wrap">
+        <div class="chart-title">Воронка конверсії</div>
+        <svg id="ueFunnelSvg" class="chart" viewBox="0 0 380 200"></svg>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <div class="card-title">LTV / CAC аналіз</div>
+      <svg id="ltvSvg" class="chart" viewBox="0 0 340 200"></svg>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div id="shareToast">
+  <span>📥</span>
+  <span class="st-url" id="stUrl"></span>
+  <span id="stCopyBtn" style="color:var(--gn);font-weight:700;font-family:var(--font-mono);font-size:11px"></span>
+  <span class="st-close" onclick="closeToast()">✕</span>
+</div>
+
+<script>
+// ════ HELPERS ══════════════════════════════════════════════════════════════
+var STORE='boki_fin_v1';
+var MONTHS=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+function v(id){return parseFloat(document.getElementById(id).value)||0;}
+function f(n,d){
+  if(!isFinite(n)||isNaN(n))return'—';
+  return n.toLocaleString('uk-UA',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+}
+function fp(n,d){return f(n,d||1)+'%';}
+function el(id){return document.getElementById(id);}
+function mk(tag,a,txt){
+  var e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(var k in a)e.setAttribute(k,a[k]);
+  if(txt!==undefined)e.textContent=txt;
+  return e;
+}
+function clr(h,a){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return'rgba('+r+','+g+','+b+','+(a||1)+')';}
+function setSvg(id,els){var s=el(id);while(s.firstChild)s.removeChild(s.firstChild);els.forEach(function(e){s.appendChild(e);});}
+
+var SCEN='base';
+var COST_MODEL='fixed'; // 'fixed' = teams are FC, 'var' = teams are VC
+function setScen(s){
+  SCEN=s;
+  ['base','opt','con'].forEach(function(k){
+    var t=el('tab_'+k);
+    t.classList.toggle('active',k===s);
+  });
+  drawMargin();
+}
+
+function setCostModel(m){
+  COST_MODEL=m;
+  var tFixed=el('tab_fc_fixed'), tVar=el('tab_fc_var');
+  if(tFixed) tFixed.classList.toggle('active', m==='fixed');
+  if(tVar)   tVar.classList.toggle('active',   m==='var');
+  drawBreakeven();
+}
+
+// ════ DEPT SYNC ═════════════════════════════════════════════════════════════
+function syncFromDept(){
+  // Copy dept values → main model inputs (they override the top inputs)
+  var dcogs = parseFloat(document.getElementById('d_cogs_p').value)||45;
+  var dfixed= parseFloat(document.getElementById('d_fixed').value)||34000;
+  var dsal  = parseFloat(document.getElementById('d_sales_p').value)||12;
+  var dsvc  = parseFloat(document.getElementById('d_svc_p').value)||12;
+  var dmkt  = parseFloat(document.getElementById('d_mkt_a').value)||783;
+
+  // Update main inputs so run() picks them up
+  document.getElementById('i_cogs_p').value = dcogs;
+  document.getElementById('i_fixed').value  = dfixed;
+  document.getElementById('i_sales_p').value= dsal;
+  document.getElementById('i_svc_p').value  = dsvc;
+
+  // mkt_a is absolute — store it for run() to use via d_mkt_a
+  run();
+}
+
+function updateDeptDisplay(){
+  var rev   = parseFloat(document.getElementById('i_rev').value)||0;
+  var dcogs = parseFloat(document.getElementById('d_cogs_p').value)||0;
+  var dfixed= parseFloat(document.getElementById('d_fixed').value)||0;
+  var dsal  = parseFloat(document.getElementById('d_sales_p').value)||0;
+  var dsvc  = parseFloat(document.getElementById('d_svc_p').value)||0;
+  var dmkt  = parseFloat(document.getElementById('d_mkt_a').value)||0;
+
+  var cogs_a  = rev*dcogs/100;
+  var sales_a = rev*dsal/100;
+  var svc_a   = rev*dsvc/100;
+  var profit_a= rev - cogs_a - dfixed - sales_a - svc_a - dmkt;
+  var margin  = rev>0?profit_a/rev*100:0;
+
+  function setTxt(id,val,dec){var e=document.getElementById(id);if(e)e.textContent=f(val,dec||0);}
+  function setPct(id,val){var e=document.getElementById(id);if(e)e.textContent=val.toFixed(1)+'%';}
+  setTxt('d_cogs_a', cogs_a);
+  setPct('d_fixed_p', rev>0?dfixed/rev*100:0);
+  setTxt('d_sales_a', sales_a);
+  setTxt('d_svc_a',   svc_a);
+  setPct('d_mkt_p',   rev>0?dmkt/rev*100:0);
+  setTxt('d_profit_a',profit_a);
+  setPct('d_margin_p',margin);
+}
+
+// ════ MAIN CALC ═════════════════════════════════════════════════════════════
+function run(){
+  var rev      = v('i_rev');
+  var profit   = v('i_profit');
+  var deal     = v('i_deal');
+  var deals    = v('i_deals');
+  var cogs_p   = v('i_cogs_p');
+  var fixed    = v('i_fixed');
+  var sales_p  = v('i_sales_p');
+  var svc_p    = v('i_svc_p');
+  var growth   = v('i_growth');
+  var leads    = v('i_leads');
+  var conv     = v('i_conv');
+
+  var cogs     = rev * cogs_p/100;
+  var gross    = rev - cogs;
+  var gm       = rev>0?gross/rev*100:0;
+  var sales_a  = rev * sales_p/100;
+  var svc_a    = rev * svc_p/100;
+  // Use absolute marketing budget from dept input if available
+  var dmktEl   = document.getElementById('d_mkt_a');
+  var mkt_a    = dmktEl ? (parseFloat(dmktEl.value)||0) : rev*0.002;
+  var mkt_p    = rev>0 ? mkt_a/rev*100 : 0;
+  var net_m    = rev>0?profit/rev*100:0;
+  var cac      = deals>0?(sales_a+mkt_a)/deals:0;
+
+  // KPI
+  el('k_rev').textContent     = f(rev);
+  el('k_rev_yr').textContent  = '↑ ' + f(rev*12) + ' zł/рік';
+  el('k_profit').textContent  = f(profit);
+  el('k_margin').textContent  = '↑ Маржа ' + fp(net_m);
+  el('k_gross').textContent   = f(gross);
+  el('k_gm').textContent      = '↑ Gross margin ' + fp(gm);
+  el('k_deals').textContent   = f(deals,0);
+  el('k_cac').textContent     = 'CAC ' + f(cac) + ' zł';
+
+  // Update tab labels
+  el('tab_base').textContent  = 'BASE +'+v('i_growth')+'%';
+
+  // Stash for charts
+  window.D = {rev,profit,deal,deals,cogs_p,cogs,gross,gm,fixed,sales_p,sales_a,svc_p,svc_a,mkt_p,mkt_a,net_m,growth,leads,conv,cac};
+
+  renderCapexTable();
+  updateDeptDisplay();
+  [drawWaterfall, drawOpex, drawMargin, drawBreakeven, drawCapex, drawUnitEco].forEach(function(fn){
+    try{ fn(); } catch(e){ console.warn(fn.name, e); }
+  });
+
+  autoSave();
+}
+
+// ════ WATERFALL ════════════════════════════════════════════════════════════
+function drawWaterfall(){
+  var d=window.D;
+  var W=860,H=260;
+  var bars=[
+    {l:'Виручка',    v:d.rev,    type:'start', c:'#c8a96e'},
+    {l:'COGS',       v:-d.cogs,  type:'neg',   c:'#e06b6b'},
+    {l:'Валовий',    v:d.gross,  type:'sub',   c:'#5b9dd9'},
+    {l:'Постійні',   v:-d.fixed, type:'neg',   c:'#9b7fd9'},
+    {l:'Продажі',    v:-d.sales_a,type:'neg',  c:'#e06b6b'},
+    {l:'Обслугов.',  v:-d.svc_a, type:'neg',   c:'#e06b6b'},
+    {l:'Маркетинг',  v:-d.mkt_a, type:'neg',   c:'#e06b6b'},
+    {l:'Прибуток',   v:d.profit, type:'end',   c:'#5ecb8f'},
+  ];
+  var maxV=d.rev, pad={l:16,r:60,t:30,b:48};
+  var cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+  var bw=(cW/bars.length)-12, gap=12;
+  var scale=cH/maxV;
+  var els=[];
+  var running=0;
+
+  // grid
+  [0,.25,.5,.75,1].forEach(function(fr){
+    var y=pad.t+cH*(1-fr);
+    els.push(mk('line',{x1:pad.l,y1:y,x2:W-pad.r,y2:y,stroke:'rgba(255,255,255,.05)','stroke-width':'1','stroke-dasharray':'4,4'}));
+    els.push(mk('text',{x:W-pad.r+6,'dominant-baseline':'middle',y:y,fill:'#374055','font-size':'9','font-family':'DM Mono,monospace'},fr>0?f(maxV*fr/1000,0)+'k':'0'));
+  });
+
+  bars.forEach(function(b,i){
+    var x=pad.l+i*(bw+gap);
+    var barH, barY;
+    if(b.type==='start'){running=b.v; barH=b.v*scale; barY=pad.t+cH-barH;}
+    else if(b.type==='end'){barH=b.v*scale; barY=pad.t+cH-barH;}
+    else if(b.type==='sub'){barH=b.v*scale; barY=pad.t+cH-running*scale;}
+    else{var prev=running; running+=b.v; barH=Math.abs(b.v)*scale; barY=pad.t+cH-prev*scale; }
+
+    // connector line to previous
+    if(i>0 && b.type!=='end'){
+      var prevX=pad.l+(i-1)*(bw+gap)+bw;
+      var connY=(b.type==='neg')?barY:(barY+barH);
+      // already drawn on neg bar top
+    }
+
+    // bar bg glow
+    els.push(mk('rect',{x:x-1,y:barY-1,width:bw+2,height:barH+2,rx:'6',fill:clr(b.c,.06)}));
+    // bar
+    els.push(mk('rect',{x,y:barY,width:bw,height:barH,rx:'5',fill:clr(b.c,.85),'stroke':b.c,'stroke-width':'0.5'}));
+
+    // connector
+    if(i>0 && i<bars.length-1){
+      var prevX=pad.l+(i-1)*(bw+gap)+bw;
+      var cY = (b.type==='neg') ? barY : barY+barH;
+      els.push(mk('line',{x1:prevX,y1:cY,x2:x,y2:cY,stroke:'rgba(255,255,255,.1)','stroke-width':'1','stroke-dasharray':'3,3'}));
+    }
+
+    // value label on bar
+    var lbl=f(Math.abs(b.v)/1000,0)+'k';
+    var labelY=(barH>18)?barY+barH/2:barY-8;
+    var labelFill=(barH>18)?'#0e1118':b.c;
+    els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',x:x+bw/2,y:labelY,
+      fill:labelFill,'font-size':'10','font-weight':'700','font-family':'DM Mono,monospace'},lbl));
+
+    // x label
+    els.push(mk('text',{'text-anchor':'middle',x:x+bw/2,y:H-10,
+      fill:i===0||i===bars.length-1?b.c:'#5a6480','font-size':'9','font-family':'DM Mono,monospace'},b.l));
+  });
+
+  setSvg('wfSvg',els);
+}
+
+// ════ OPEX BARS ════════════════════════════════════════════════════════════
+function drawOpex(){
+  var d=window.D;
+  var items=[
+    {l:'COGS (закупівля)',  v:d.cogs,   c:'#e06b6b', cat:'COGS'},
+    {l:'Постійні витрати',  v:d.fixed,  c:'#9b7fd9', cat:'OPEX'},
+    {l:'Продажі',           v:d.sales_a,c:'#e8a84a', cat:'OPEX'},
+    {l:'Обслуговування',    v:d.svc_a,  c:'#4ecbcb', cat:'OPEX'},
+    {l:'Маркетинг',         v:d.mkt_a,  c:'#7ecb8f', cat:'OPEX'},
+    {l:'Прибуток',          v:d.profit, c:'#c8a96e', cat:'PROFIT'},
+  ];
+  var total=d.rev||1;
+  var maxV=Math.max.apply(null,items.map(function(x){return x.v;}));
+  var W=380,H=240,lW=130,rW=40,pad=12;
+  var avW=W-lW-rW-pad, barH=24, gap=10;
+  var startY=16;
+  var els=[];
+
+  items.forEach(function(it,i){
+    var y=startY+i*(barH+gap);
+    var bw=Math.max(avW*(it.v/total),2);
+
+    // track
+    els.push(mk('rect',{x:lW,y,width:avW,height:barH,rx:'3',fill:'rgba(255,255,255,.03)'}));
+    // bar
+    els.push(mk('rect',{x:lW,y,width:bw,height:barH,rx:'3',fill:clr(it.c,.75)}));
+
+    // label
+    els.push(mk('text',{'text-anchor':'end','dominant-baseline':'middle',x:lW-8,y:y+barH/2,
+      fill:'#8a93b0','font-size':'10','font-family':'DM Mono,monospace'},it.l));
+
+    // amount
+    if(bw>50){
+      els.push(mk('text',{x:lW+6,'dominant-baseline':'middle',y:y+barH/2,
+        fill:'#0e1118','font-size':'10','font-weight':'700','font-family':'DM Mono,monospace'},f(it.v/1000,0)+'k'));
+    }
+
+    // pct
+    els.push(mk('text',{x:lW+avW+6,'dominant-baseline':'middle',y:y+barH/2,
+      fill:it.c,'font-size':'9','font-weight':'700','font-family':'DM Mono,monospace'},fp(it.v/total*100,1)));
+  });
+
+  setSvg('opexBarSvg',els);
+
+  // Detail table
+  var html=items.map(function(it){
+    return '<div class="inp-row"><span class="inp-label" style="color:'+it.c+'">'+it.l+'</span>'+
+      '<span class="calc-val">'+f(it.v)+' <span style="color:var(--mu);font-size:10px">zł</span></span></div>';
+  }).join('');
+  el('opexDetail').innerHTML=html;
+
+  // Donut: OPEX structure (excluding COGS and Profit)
+  var donutItems=[
+    {l:'COGS',v:d.cogs,c:'#e06b6b'},
+    {l:'Постійні',v:d.fixed,c:'#9b7fd9'},
+    {l:'Продажі',v:d.sales_a,c:'#e8a84a'},
+    {l:'Обслугов.',v:d.svc_a,c:'#4ecbcb'},
+    {l:'Маркетинг',v:d.mkt_a,c:'#7ecb8f'},
+    {l:'Прибуток',v:d.profit,c:'#c8a96e'},
+  ];
+  drawSmallDonut('opexDonutSvg',donutItems,total,280,160);
+}
+
+function drawSmallDonut(id,items,total,W,H){
+  var cx=H/2,cy=H/2,r=cy-8,ri=cy*0.45;
+  var start=-Math.PI/2, els=[];
+  items.forEach(function(it){
+    if(it.v<=0)return;
+    var sw=it.v/total*Math.PI*2, end=start+sw;
+    var s1=Math.cos(start)*r+cx, s2=Math.sin(start)*r+cy;
+    var e1=Math.cos(end)*r+cx,   e2=Math.sin(end)*r+cy;
+    var i1=Math.cos(end)*ri+cx,  i2=Math.sin(end)*ri+cy;
+    var i3=Math.cos(start)*ri+cx,i4=Math.sin(start)*ri+cy;
+    var lg=sw>Math.PI?1:0;
+    els.push(mk('path',{d:'M'+s1+' '+s2+' A'+r+' '+r+' 0 '+lg+' 1 '+e1+' '+e2+' L'+i1+' '+i2+' A'+ri+' '+ri+' 0 '+lg+' 0 '+i3+' '+i4+' Z',fill:it.c}));
+    els.push(mk('line',{x1:cx+Math.cos(start)*ri,y1:cy+Math.sin(start)*ri,x2:cx+Math.cos(start)*r,y2:cy+Math.sin(start)*r,stroke:'#161b26','stroke-width':'1.5'}));
+    if(sw>0.25){
+      var mid=start+sw/2;
+      var lr=(ri+r)/2;
+      els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',x:cx+Math.cos(mid)*lr,y:cy+Math.sin(mid)*lr,fill:'#0e1118','font-size':'8','font-weight':'700','font-family':'DM Mono,monospace'},(it.v/total*100).toFixed(0)+'%'));
+    }
+    start=end;
+  });
+  // legend right side
+  var legX=H+8, legY=16;
+  items.forEach(function(it,i){
+    var y=legY+i*22;
+    els.push(mk('circle',{cx:legX+5,cy:y+4,r:'4',fill:it.c}));
+    els.push(mk('text',{x:legX+13,y:y+4,'dominant-baseline':'middle',fill:'#5a6480','font-size':'9','font-family':'DM Mono,monospace'},it.l));
+    els.push(mk('text',{'text-anchor':'end',x:W-4,y:y+4,'dominant-baseline':'middle',fill:it.c,'font-size':'9','font-weight':'700','font-family':'DM Mono,monospace'},f(it.v/1000,0)+'k'));
+  });
+  var svg=el(id);
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  setSvg(id,els);
+}
+
+// ════ MARGIN DYNAMICS ══════════════════════════════════════════════════════
+function drawMargin(){
+  var d=window.D;
+  var g={base:d.growth/100, opt:(d.growth+3)/100, con:Math.max(0,(d.growth-3)/100)}[SCEN];
+  var W=860,H=300;
+  var pad={l:60,r:24,t:24,b:44};
+  var cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+  var N=12;
+
+  // ── CORRECT OPERATING LEVERAGE MODEL ──────────────────────────────────
+  // Fixed costs DON'T grow with revenue → margin expands as revenue grows
+  // EBIT_i = CM_i - FC = Rev_i × CM_ratio - FC  (FC is constant)
+  // This is the DOL effect: margin grows visibly because FC is spread over more revenue
+  var vc_ratio_mg, fc_mg;
+  if(COST_MODEL === 'fixed'){
+    vc_ratio_mg = d.cogs_p/100;                              // only COGS variable
+    fc_mg       = d.fixed + d.sales_a + d.svc_a + d.mkt_a; // teams = fixed
+  } else {
+    vc_ratio_mg = (d.cogs + d.sales_a + d.svc_a + d.mkt_a) / (d.rev||1); // all teams variable
+    fc_mg       = d.fixed;                                   // only overhead fixed
+  }
+  var cm_ratio_mg = 1 - vc_ratio_mg;
+
+  // Three separate series:
+  // 1. Виручка  (Revenue)
+  // 2. Маржа    (Gross CM = Revenue × cm_ratio)  — НЕ прибуток!
+  // 3. Прибуток (EBIT = CM - FC)
+  var revData=[], cmData=[], profData=[];
+  for(var i=0;i<N;i++){
+    var r  = d.rev * Math.pow(1+g, i);
+    var cm = r * cm_ratio_mg;                 // Маржа = виручка мінус змінні витрати
+    var p  = Math.max(cm - fc_mg, 0);        // Прибуток = маржа мінус постійні витрати
+    revData.push(r);
+    cmData.push(cm);
+    profData.push(p);
+  }
+
+  var maxY = Math.max.apply(null, revData); // revenue is always highest
+  var els  = [];
+
+  // ── GRID ──────────────────────────────────────────────────────────────
+  [0,.25,.5,.75,1].forEach(function(frac){
+    var y=pad.t+cH*(1-frac);
+    els.push(mk('line',{x1:pad.l,y1:y,x2:W-pad.r,y2:y,
+      stroke:'rgba(255,255,255,.05)','stroke-width':'1'}));
+    els.push(mk('text',{'text-anchor':'end','dominant-baseline':'middle',
+      x:pad.l-8,y:y,fill:'#374055','font-size':'9','font-family':'DM Mono,monospace'},
+      f(maxY*frac/1000,0)+'k'));
+  });
+
+  // ── X LABELS ──────────────────────────────────────────────────────────
+  MONTHS.forEach(function(m,i){
+    var x=pad.l+i*(cW/(N-1));
+    els.push(mk('text',{'text-anchor':'middle',x:x,y:H-8,
+      fill:i===0?'#c8a96e':'#374055','font-size':'9','font-family':'DM Mono,monospace'},m));
+    if(i>0) els.push(mk('line',{x1:x,y1:pad.t,x2:x,y2:H-pad.b,
+      stroke:'rgba(255,255,255,.03)','stroke-width':'1'}));
+  });
+
+  // ── HELPERS ───────────────────────────────────────────────────────────
+  function ptsList(data){
+    return data.map(function(v,i){
+      return{x:pad.l+i*(cW/(N-1)), y:pad.t+cH*(1-v/maxY)};
+    });
+  }
+
+  function drawAreaFill(ptsArr,color,opacity){
+    var path='M'+ptsArr[0].x+' '+(H-pad.b);
+    ptsArr.forEach(function(p){path+=' L'+p.x+' '+p.y;});
+    path+=' L'+ptsArr[ptsArr.length-1].x+' '+(H-pad.b)+' Z';
+    els.push(mk('path',{d:path,fill:color,'fill-opacity':opacity||'0.08'}));
+  }
+
+  function drawSeries(ptsArr,data,color,strokeW,dashArr,labelData){
+    // area
+    drawAreaFill(ptsArr,color,'0.07');
+    // line
+    var linePath='M'+ptsArr[0].x+' '+ptsArr[0].y;
+    ptsArr.forEach(function(p,i){if(i>0)linePath+=' L'+p.x+' '+p.y;});
+    var attrs={d:linePath,stroke:color,'stroke-width':strokeW||'2',
+      fill:'none','stroke-linejoin':'round'};
+    if(dashArr) attrs['stroke-dasharray']=dashArr;
+    els.push(mk('path',attrs));
+    // dots + labels at key months
+    [0,Math.floor(N/2),N-1].forEach(function(i){
+      var p=ptsArr[i];
+      var ldata=labelData||data;
+      els.push(mk('circle',{cx:p.x,cy:p.y,r:'4',fill:color}));
+      els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'auto',
+        x:p.x,y:p.y-9,fill:color,'font-size':'9','font-weight':'700',
+        'font-family':'DM Mono,monospace'},
+        f(ldata[i]/1000,0)+'k'));
+    });
+  }
+
+  // ── THREE SERIES ──────────────────────────────────────────────────────
+  var revPts  = ptsList(revData);
+  var cmPts   = ptsList(cmData);
+  var profPts = ptsList(profData);
+
+  // 1. Виручка — gold, solid, thick
+  drawSeries(revPts, revData, '#c8a96e', '2.5', null, revData);
+
+  // 2. Маржа (Contribution Margin) — blue, dashed
+  //    = Виручка − COGS (змінні витрати)
+  //    Завжди вище прибутку, нижче виручки
+  drawSeries(cmPts, cmData, '#5b9dd9', '2', '8,4', cmData);
+
+  // 3. Прибуток (EBIT) — green, dashed
+  //    = Маржа − Постійні витрати
+  drawSeries(profPts, profData, '#5ecb8f', '2', '4,3', profData);
+
+  // ── LEGEND ────────────────────────────────────────────────────────────
+  var series=[
+    {c:'#c8a96e', l:'Виручка (Revenue)',            dash:null},
+    {c:'#5b9dd9', l:'Маржа / CM (Revenue − COGS)',  dash:'8,4'},
+    {c:'#5ecb8f', l:'Прибуток / EBIT (CM − FC)',    dash:'4,3'},
+  ];
+  var lcx=pad.l+10;
+  series.forEach(function(s){
+    if(s.dash){
+      els.push(mk('line',{x1:lcx,y1:pad.t-8,x2:lcx+18,y2:pad.t-8,
+        stroke:s.c,'stroke-width':'2','stroke-dasharray':s.dash}));
+    } else {
+      els.push(mk('rect',{x:lcx,y:pad.t-11,width:18,height:4,rx:'2',fill:s.c}));
+    }
+    els.push(mk('circle',{cx:lcx+9,cy:pad.t-8,r:'3',fill:s.c}));
+    els.push(mk('text',{x:lcx+22,'dominant-baseline':'middle',y:pad.t-8,
+      fill:'#5a6480','font-size':'9','font-family':'DM Mono,monospace'},s.l));
+    lcx+=210;
+  });
+
+  setSvg('marginSvg',els);
+}
+
+// ════ BREAKEVEN ════════════════════════════════════════════════════════════
+function drawBreakeven(){
+  var d=window.D;
+  // ── КЛАСИФІКАЦІЯ ВИТРАТ залежить від COST_MODEL ──────────────────────────
+  // 'fixed': зарплати команд = постійні (FC), тільки COGS змінні
+  // 'var':   зарплати команд = змінні (VC), тільки fixed_costs постійні
+  var varCosts, fixedAll;
+  if(COST_MODEL === 'fixed'){
+    // Команди = ПОСТІЙНІ → CM вищий, DOL вищий, BE вища
+    varCosts = d.cogs;
+    fixedAll = d.fixed + d.sales_a + d.svc_a + d.mkt_a;
+  } else {
+    // Команди = ЗМІННІ → CM нижчий, DOL нижчий, BE нижча
+    varCosts = d.cogs + d.sales_a + d.svc_a + d.mkt_a;
+    fixedAll = d.fixed;
+  }
+  var vcRatio   = d.rev>0 ? varCosts/d.rev : 0;
+  var cm        = 1 - vcRatio;
+  var be_rev    = cm>0 ? fixedAll/cm : Infinity;
+  var be_deals  = d.deal>0 ? Math.ceil(be_rev/d.deal) : 0;
+  var buffer    = d.rev - be_rev;
+  var mos       = d.rev>0 ? (d.rev-be_rev)/d.rev : 0;
+  var opLev     = cm>0 && d.profit>0 ? (d.rev*cm)/d.profit : 0;
+  var totalVar  = varCosts;
+
+  // Update DOL badge in header
+  var dolBadge=el('dol_badge');
+  if(dolBadge){dolBadge.textContent=f(opLev,2)+'x'; dolBadge.style.color=opLev>3?'var(--rd)':opLev>1.5?'var(--gold)':'var(--gn)';}
+
+  // ── CHART ──────────────────────────────────────────────────────────────
+  var W=460, H=250;
+  var pad={l:58,r:20,t:24,b:44};
+  var cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+  // Scale: show from 0 to max(rev*1.4, be_rev*1.2) so BE is always visible
+  var maxX = Math.max(d.rev*1.4, be_rev>0&&isFinite(be_rev)?be_rev*1.3:d.rev*1.4);
+  var maxY = maxX; // y-axis mirrors x-axis for revenue diagonal
+  var els  = [];
+
+  function xPos(rev)  { return pad.l + cW*(rev/maxX); }
+  function yPos(cost) { return pad.t + cH*(1 - cost/maxY); }
+
+  // Loss zone (left of BE) — light red tint
+  var beXpx = xPos(be_rev);
+  if(isFinite(beXpx) && beXpx > pad.l){
+    els.push(mk('rect',{x:pad.l,y:pad.t,width:Math.min(beXpx-pad.l,cW),height:cH,fill:'rgba(224,107,107,.04)'}));
+    els.push(mk('text',{'text-anchor':'middle',x:pad.l+(Math.min(beXpx-pad.l,cW))/2,y:pad.t+cH-8,fill:'rgba(224,107,107,.3)','font-size':'9','font-family':'DM Mono,monospace'},'ЗБИТОК'));
+  }
+  // Profit zone (right of BE) — light green tint
+  if(isFinite(beXpx) && beXpx < pad.l+cW){
+    var profW = pad.l+cW - Math.max(beXpx, pad.l);
+    els.push(mk('rect',{x:Math.max(beXpx,pad.l),y:pad.t,width:profW,height:cH,fill:'rgba(94,203,143,.04)'}));
+    els.push(mk('text',{'text-anchor':'middle',x:Math.max(beXpx,pad.l)+profW/2,y:pad.t+cH-8,fill:'rgba(94,203,143,.3)','font-size':'9','font-family':'DM Mono,monospace'},'ПРИБУТОК'));
+  }
+
+  // Grid lines (Y axis = money, X axis = revenue level)
+  [0,.2,.4,.6,.8,1].forEach(function(fr){
+    var y=yPos(maxY*fr);
+    els.push(mk('line',{x1:pad.l,y1:y,x2:W-pad.r,y2:y,stroke:'rgba(255,255,255,.05)','stroke-width':'1','stroke-dasharray':'3,3'}));
+    if(fr>0) els.push(mk('text',{'text-anchor':'end','dominant-baseline':'middle',x:pad.l-6,y:y,fill:'#374055','font-size':'8','font-family':'DM Mono,monospace'},f(maxY*fr/1000,0)+'k'));
+  });
+  [0,.2,.4,.6,.8,1].forEach(function(fr){
+    var x=xPos(maxX*fr);
+    els.push(mk('line',{x1:x,y1:pad.t,x2:x,y2:H-pad.b,stroke:'rgba(255,255,255,.03)','stroke-width':'1'}));
+    els.push(mk('text',{'text-anchor':'middle',x:x,y:H-pad.b+12,fill:'#374055','font-size':'8','font-family':'DM Mono,monospace'},f(maxX*fr/1000,0)+'k'));
+  });
+  // Axis labels
+  els.push(mk('text',{'text-anchor':'middle',x:W/2,y:H-2,fill:'#374055','font-size':'8','font-family':'DM Mono,monospace'},'Виручка (zł)'));
+  els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',x:10,y:pad.t+cH/2,fill:'#374055','font-size':'8','font-family':'DM Mono,monospace',transform:'rotate(-90,10,'+(pad.t+cH/2)+')'},'Витрати / Виручка (zł)'));
+
+  // Fixed costs line (total overhead — horizontal)
+  els.push(mk('line',{x1:pad.l,y1:yPos(fixedAll),x2:W-pad.r,y2:yPos(fixedAll),stroke:'#9b7fd9','stroke-width':'1.5','stroke-dasharray':'6,3'}));
+  els.push(mk('text',{x:W-pad.r+2,'dominant-baseline':'middle',y:yPos(fixedAll),fill:'#9b7fd9','font-size':'8','font-family':'DM Mono,monospace'},'FC'));
+
+  // Total cost line: starts at (0, fixedAll), ends at (maxX, fixedAll + maxX*vcRatio)
+  var tcEnd = fixedAll + maxX*vcRatio;
+  els.push(mk('line',{x1:xPos(0),y1:yPos(fixedAll),x2:xPos(maxX),y2:yPos(tcEnd),stroke:'#5a6480','stroke-width':'1.8'}));
+
+  // Revenue line: starts at (0,0), ends at (maxX, maxX)
+  els.push(mk('line',{x1:xPos(0),y1:yPos(0),x2:xPos(maxX),y2:yPos(maxX),stroke:'#c8a96e','stroke-width':'2.5'}));
+
+  // ── BE POINT ─────────────────────────────────────────────────────────────
+  if(isFinite(be_rev) && be_rev>0 && be_rev<=maxX){
+    var beXc=xPos(be_rev), beYc=yPos(be_rev);
+
+    // crosshair lines
+    els.push(mk('line',{x1:beXc,y1:beYc,x2:beXc,y2:H-pad.b,
+      stroke:'rgba(255,255,255,.15)','stroke-width':'1','stroke-dasharray':'4,3'}));
+    els.push(mk('line',{x1:pad.l,y1:beYc,x2:beXc,y2:beYc,
+      stroke:'rgba(255,255,255,.15)','stroke-width':'1','stroke-dasharray':'4,3'}));
+
+    // dot
+    els.push(mk('circle',{cx:beXc,cy:beYc,r:'8',
+      fill:'rgba(255,255,255,.08)',stroke:'#ffffff','stroke-width':'1.5'}));
+    els.push(mk('circle',{cx:beXc,cy:beYc,r:'3.5',fill:'#ffffff'}));
+
+    // label — connector goes DOWN-LEFT, label anchored to the right of connector end
+    // so it lives in the LOSS zone (left of BE, below diagonal) → no overlap with FACT
+    var beLblTxt = 'BE: '+f(be_rev/1000,1)+'k zł';
+    var beSubTxt = be_deals+' угод';
+    var blW=Math.max(beLblTxt.length*5.6, beSubTxt.length*5.6)+16;
+    var blH=28;
+    // connector end point: go left and down from BE dot
+    var beLx = beXc - 24;
+    var beLy = beYc + 34;
+    // clamp so it doesn't go below x-axis
+    if(beLy + blH > H-pad.b-4) beLy = H-pad.b-blH-6;
+    // connector line: dot → box corner
+    els.push(mk('line',{x1:beXc,y1:beYc+8,x2:beLx+blW/2,y2:beLy,
+      stroke:'rgba(255,255,255,.2)','stroke-width':'1'}));
+    // label box
+    els.push(mk('rect',{x:beLx,y:beLy,width:blW,height:blH,rx:'4',
+      fill:'rgba(14,17,24,.88)',stroke:'rgba(255,255,255,.25)','stroke-width':'0.8'}));
+    els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',
+      x:beLx+blW/2,y:beLy+10,
+      fill:'#ffffff','font-size':'9','font-weight':'700','font-family':'DM Mono,monospace'},
+      beLblTxt));
+    els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',
+      x:beLx+blW/2,y:beLy+20,
+      fill:'rgba(255,255,255,.5)','font-size':'8','font-family':'DM Mono,monospace'},
+      beSubTxt));
+  }
+
+  // ── CURRENT (FACT) POSITION ───────────────────────────────────────────────
+  if(d.rev<=maxX){
+    var cxp=xPos(d.rev), cyp=yPos(d.rev);
+    var curTotalCost = fixedAll + d.rev*vcRatio;
+    var cyCost = yPos(curTotalCost);
+
+    // profit gap arrow
+    els.push(mk('line',{x1:cxp,y1:cyCost,x2:cxp,y2:cyp,
+      stroke:'#5ecb8f','stroke-width':'2','stroke-dasharray':'2,2'}));
+
+    // dot
+    els.push(mk('circle',{cx:cxp,cy:cyp,r:'7',
+      fill:'none',stroke:'#5ecb8f','stroke-width':'2.5'}));
+    els.push(mk('circle',{cx:cxp,cy:cyp,r:'3',fill:'#5ecb8f'}));
+
+    // label — connector goes UP-RIGHT, label anchored right of dot
+    // lives in PROFIT zone upper-right → clear of BE label
+    var fLblTxt = 'ФАКТ: '+f(d.rev/1000,0)+'k zł';
+    var fSubTxt = '+'+f(d.profit/1000,0)+'k прибуток';
+    var flW=Math.max(fLblTxt.length*5.6, fSubTxt.length*5.6)+16;
+    var flH=28;
+    var fLx = cxp + 18;
+    var fLy = cyp - flH - 14;
+    // clamp: don't go above top padding
+    if(fLy < pad.t+4) fLy = pad.t+4;
+    // clamp: don't go off right edge
+    if(fLx + flW > W-pad.r-4) fLx = W-pad.r-flW-4;
+    // connector
+    els.push(mk('line',{x1:cxp+7,y1:cyp,x2:fLx,y2:fLy+flH/2,
+      stroke:'rgba(94,203,143,.3)','stroke-width':'1'}));
+    // box
+    els.push(mk('rect',{x:fLx,y:fLy,width:flW,height:flH,rx:'4',
+      fill:'rgba(14,17,24,.88)',stroke:'rgba(94,203,143,.35)','stroke-width':'0.8'}));
+    els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',
+      x:fLx+flW/2,y:fLy+10,
+      fill:'#5ecb8f','font-size':'9','font-weight':'700','font-family':'DM Mono,monospace'},
+      fLblTxt));
+    els.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',
+      x:fLx+flW/2,y:fLy+20,
+      fill:'rgba(94,203,143,.6)','font-size':'8','font-family':'DM Mono,monospace'},
+      fSubTxt));
+  }
+
+  setSvg('beSvg',els);
+
+  // ── STATS ─────────────────────────────────────────────────────────────
+  var stats=[
+    {l:'Точка беззбитковості (BE)',  v:isFinite(be_rev)?f(be_rev)+' zł/міс':'∞', c:'#ffffff'},
+    {l:'BE угод на місяць',          v:isFinite(be_deals)?be_deals+' шт.':'—',   c:'#c8a96e'},
+    {l:'Contribution Margin (CM)',   v:fp(cm*100),      c:'#5b9dd9',
+       note:'Кожна 1 zł виручки → '+fp(cm*100)+' покриває overhead'},
+    {l:'Змінні витрати (COGS)',      v:f(varCosts)+' zł · '+fp(vcRatio*100), c:'#e06b6b'},
+    {l:'Постійні витрати (overhead)',v:f(fixedAll)+' zł/міс', c:'#9b7fd9'},
+    {l:'Поточна виручка',            v:f(d.rev)+' zł',  c:'#5ecb8f'},
+    {l:'Буфер безпеки',              v:isFinite(buffer)?f(buffer)+' zł':'—', c:buffer>0?'#5ecb8f':'#e06b6b'},
+    {l:'Margin of Safety',           v:fp(Math.max(mos,0)*100), c:mos>0.3?'#5ecb8f':mos>0.1?'#e8a84a':'#e06b6b'},
+    {l:'Operating Leverage (DOL)',   v:f(opLev,2)+'x',  c:'#4ecbcb'},
+  ];
+  el('beStats').innerHTML=stats.map(function(s){
+    return '<div class="inp-row" style="flex-direction:column;align-items:flex-start;gap:1px;padding:6px 0">'+
+      '<div style="display:flex;justify-content:space-between;width:100%;align-items:center">'+
+        '<span class="inp-label">'+s.l+'</span>'+
+        '<span class="calc-val" style="color:'+s.c+'">'+s.v+'</span>'+
+      '</div>'+
+      (s.note?'<span style="font-size:9px;color:var(--mu);font-family:var(--font-mono)">'+s.note+'</span>':'')+
+    '</div>';
+  }).join('');
+}
+
+// ════ CAPEX ════════════════════════════════════════════════════════════════
+var CAPEX=[
+  {name:'Склад — обладнання',  sum:24000,  yrs:5, revImpact:180000, status:'active'},
+  {name:'KeyCRM + інтеграції',  sum:8400,   yrs:1, revImpact:52000,  status:'active'},
+  {name:'Транспорт (частка)',   sum:36000,  yrs:4, revImpact:120000, status:'active'},
+  {name:'Інструменти монтажу', sum:12000,  yrs:3, revImpact:60000,  status:'active'},
+  {name:'Сайт + лендінги',     sum:15000,  yrs:2, revImpact:85000,  status:'plan'},
+  {name:'ERP інтеграція',      sum:30000,  yrs:5, revImpact:200000, status:'plan'},
+];
+
+function addCapexRow(){
+  CAPEX.push({name:'Нова інвестиція',sum:10000,yrs:3,revImpact:50000,status:'plan'});
+  renderCapexTable();
+  drawCapex();
+  saveData();
+  // scroll to new row
+  var tbody=el('capexBody');
+  if(tbody&&tbody.lastChild) tbody.lastChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function removeCapexRow(idx){
+  if(CAPEX.length<=1){ alert('Потрібен хоча б 1 рядок'); return; }
+  CAPEX.splice(idx,1);
+  renderCapexTable();  // rebuild table with new DOM listeners
+  drawCapex();         // update totals + ROI chart only (no innerHTML override)
+  saveData();
+}
+
+function onCapexChange(idx,field,val){
+  if(field==='sum'||field==='yrs'||field==='revImpact') CAPEX[idx][field]=parseFloat(val)||0;
+  else CAPEX[idx][field]=val;
+  drawCapex(); // recalc totals live
+  saveData();
+}
+
+function mkInp(type,cls,val,step,minW,idx,field){
+  var inp=document.createElement('input');
+  inp.type=type; inp.className='ci '+cls;
+  if(type==='text') inp.value=val; else inp.value=val;
+  if(step) inp.setAttribute('step',step);
+  if(minW) inp.style.width=minW;
+  inp.addEventListener('input',function(){onCapexChange(idx,field,this.value);});
+  return inp;
+}
+
+function renderCapexTable(){
+  var tbody=el('capexBody');
+  tbody.innerHTML='';
+  CAPEX.forEach(function(row,i){
+    var mo=row.yrs>0?row.sum/(row.yrs*12):0;
+    var roi=row.sum>0?(row.revImpact-row.sum)/row.sum*100:0;
+    var pb=row.sum>0&&row.revImpact>row.sum?(row.sum/((row.revImpact-row.sum)/row.yrs/12)):Infinity;
+    var roiClass=roi>=200?'capex-roi-pos':roi>=80?'capex-roi-mid':'capex-roi-neg';
+    var tr=document.createElement('tr');
+
+    // Name
+    var tdN=document.createElement('td');
+    tdN.appendChild(mkInp('text','',row.name,null,'180px',i,'name'));
+    tr.appendChild(tdN);
+
+    // Sum
+    var tdS=document.createElement('td');
+    tdS.appendChild(mkInp('number','ci-num',row.sum,null,'100px',i,'sum'));
+    tr.appendChild(tdS);
+
+    // Years
+    var tdY=document.createElement('td');
+    tdY.appendChild(mkInp('number','ci-num',row.yrs,'0.5','64px',i,'yrs'));
+    tr.appendChild(tdY);
+
+    // zł/month (calculated)
+    var tdM=document.createElement('td');
+    tdM.className='capex-calc'; tdM.textContent=f(mo,0);
+    tr.appendChild(tdM);
+
+    // Revenue impact
+    var tdR=document.createElement('td');
+    tdR.appendChild(mkInp('number','ci-num',row.revImpact,null,'120px',i,'revImpact'));
+    tr.appendChild(tdR);
+
+    // ROI
+    var tdROI=document.createElement('td');
+    tdROI.className=roiClass; tdROI.textContent=fp(roi,0);
+    tr.appendChild(tdROI);
+
+    // Payback
+    var tdPB=document.createElement('td');
+    tdPB.className='capex-calc'; tdPB.textContent=isFinite(pb)?f(pb,0)+' міс':'—';
+    tr.appendChild(tdPB);
+
+    // Status select
+    var tdSt=document.createElement('td');
+    var sel=document.createElement('select');
+    sel.className='ci'; sel.style.width='82px';
+    [['active','● Активно'],['plan','○ Планую'],['done','✓ Готово']].forEach(function(opt){
+      var o=document.createElement('option');
+      o.value=opt[0]; o.textContent=opt[1];
+      if(row.status===opt[0]) o.selected=true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change',function(){onCapexChange(i,'status',this.value);});
+    tdSt.appendChild(sel);
+    tr.appendChild(tdSt);
+
+    // Delete button
+    var tdDel=document.createElement('td');
+    var btn=document.createElement('button');
+    btn.className='del-btn'; btn.textContent='×'; btn.title='Видалити';
+    btn.addEventListener('click',function(){removeCapexRow(i);});
+    tdDel.appendChild(btn);
+    tr.appendChild(tdDel);
+
+    tbody.appendChild(tr);
+  });
+}
+
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+function drawCapex(){
+  var d=window.D;
+  var totalSum=0,totalMo=0,totalRev=0;
+  CAPEX.forEach(function(row){
+    var mo=row.yrs>0?row.sum/(row.yrs*12):0;
+    totalSum+=row.sum; totalMo+=mo; totalRev+=row.revImpact;
+  });
+  var totalRoi=totalSum>0?(totalRev-totalSum)/totalSum*100:0;
+  el('capex_total_sum').textContent=f(totalSum);
+  el('capex_total_mo').textContent=f(totalMo,0);
+  el('capex_total_rev').textContent=f(totalRev);
+  el('capex_total_roi').textContent=fp(totalRoi,0);
+}
+
+// ════ UNIT ECONOMICS ═══════════════════════════════════════════════════════
+function drawUnitEco(){
+  var d=window.D;
+
+  // ── INPUTS ──────────────────────────────────────────────────────────────
+  var newClients    = parseFloat((el('ue_new_clients')||{}).value)||8;
+  var dealsLifetime = parseFloat((el('ue_deals_lifetime')||{}).value)||2.5;
+  var retention     = parseFloat((el('ue_retention')||{}).value)||40;  // %
+  var tSales        = parseFloat((el('ue_team_sales')||{}).value)||3;
+  var tExec         = parseFloat((el('ue_team_exec')||{}).value)||3;
+  var tMkt          = parseFloat((el('ue_team_mkt')||{}).value)||2;
+  var tAdmin        = parseFloat((el('ue_team_admin')||{}).value)||2;
+  var totalTeam     = tSales + tExec + tMkt + tAdmin;
+
+  // ── GROSS / NET PER DEAL ─────────────────────────────────────────────────
+  // Gross per deal = Revenue per deal - COGS per deal
+  var grossPerDeal  = d.deal * (1 - d.cogs_p/100);
+  // Net per deal = Deal × net margin %
+  var profitPerDeal = d.deal * d.net_m/100;
+
+  // ── CAC — Cost to Acquire a Customer ────────────────────────────────────
+  // CAC = Total Sales & Marketing spend / Number of NEW customers acquired
+  // (not total deals — repeat buyers don't count toward CAC)
+  var salesMktTotal = d.sales_a + d.mkt_a;
+  var cac_real      = newClients>0 ? salesMktTotal/newClients : 0;
+  // Also show "cost per closed deal" (all deals incl. repeats) for reference
+  var costPerDeal   = d.deals>0 ? salesMktTotal/d.deals : 0;
+
+  // ── LTV — Customer Lifetime Value ───────────────────────────────────────
+  // LTV_gross = Gross profit per deal × Average number of deals per customer lifetime
+  // dealsLifetime is user-input (how many times avg customer buys)
+  var ltv_gr  = grossPerDeal * dealsLifetime;
+  var ltv_net = profitPerDeal * dealsLifetime;
+
+  // ── LTV/CAC ──────────────────────────────────────────────────────────────
+  // Benchmark: >3x = healthy, >5x = great, <1x = losing money on acquisition
+  var ltvCac = cac_real>0 ? ltv_gr/cac_real : 0;
+
+  // ── PAYBACK PERIOD ───────────────────────────────────────────────────────
+  // How many months to recover CAC from gross profit
+  // Gross per deal / avg months between repeat purchases
+  // If dealsLifetime=2.5 over ~24 months → avg interval = 24/2.5 = 9.6 months
+  // Monthly gross contribution from 1 customer = grossPerDeal / (months_lifetime / dealsLifetime)
+  var avgMonthsBetweenDeals = dealsLifetime>0 ? 24/dealsLifetime : 12; // assume 24-month horizon
+  var monthlyGrossPerCust   = grossPerDeal / avgMonthsBetweenDeals;
+  var payback = monthlyGrossPerCust>0 ? cac_real/monthlyGrossPerCust : 0;
+
+  // ── REV PER EMPLOYEE ─────────────────────────────────────────────────────
+  var revPerEmp = totalTeam>0 ? d.rev/totalTeam : 0;
+  var profPerEmp= totalTeam>0 ? d.profit/totalTeam : 0;
+
+  // ── DOL — consistent with Breakeven cost model ───────────────────────────
+  var vc_dol   = COST_MODEL==='fixed' ? d.cogs : (d.cogs + d.sales_a + d.svc_a + d.mkt_a);
+  var cm_total = d.rev - vc_dol;
+  var dol      = d.profit>0 ? cm_total/d.profit : 0;
+
+  // ── UPDATE DISPLAY FIELDS ────────────────────────────────────────────────
+  function setText(id,val){ var e=el(id); if(e) e.textContent=val; }
+  setText('ue_cac_auto',  f(costPerDeal,0)+' zł');
+  setText('ue_cac_real',  f(cac_real,0)+' zł');
+  setText('ue_ltv_show',  f(ltv_gr,0)+' zł');
+  setText('ue_team_total',totalTeam);
+
+  // ── UPDATE KPI CARD ──────────────────────────────────────────────────────
+  var kCac=el('k_cac');
+  if(kCac) kCac.textContent='CAC '+f(cac_real,0)+' zł ('+newClients+' нових кл./міс)';
+
+  // use cac_real from here on (not d.cac which was "cost per deal")
+  var cac = cac_real;
+
+  var cards=[
+    {t:'CAC (реальний)',
+     v:f(cac_real,0)+' zł',
+     sub:'(Мкт+Прод) / '+newClients+' нових кл. на міс',
+     sub2:'Cost per Deal: '+f(costPerDeal,0)+' zł',
+     bar:Math.min(cac_real/20000,1),bc:'var(--rd)'},
+    {t:'Gross / Deal',
+     v:f(grossPerDeal,0)+' zł',
+     sub:'Виручка '+f(d.deal,0)+' − COGS '+fp(d.cogs_p),
+     bar:(1-d.cogs_p/100),bc:'var(--bl)'},
+    {t:'LTV gross',
+     v:f(ltv_gr,0)+' zł',
+     sub:dealsLifetime+' угод × Gross/Deal',
+     sub2:'Retention: '+retention+'%',
+     bar:Math.min(ltv_gr/150000,1),bc:'var(--gold)'},
+    {t:'LTV / CAC',
+     v:f(ltvCac,1)+'x',
+     sub:ltvCac>=5?'● Відмінно (>5x)':ltvCac>=3?'● Добре (>3x)':ltvCac>=1?'⚠ Гранично (<3x)':'✗ Збиток (<1x)',
+     bar:Math.min(ltvCac/10,1),bc:ltvCac>=3?'var(--gn)':ltvCac>=1?'var(--gold)':'var(--rd)'},
+    {t:'Payback Period',
+     v:f(payback,1)+' міс',
+     sub:'Окупність CAC через Gross/Deal',
+     sub2:'Горизонт: 24 міс / '+dealsLifetime+' уг.',
+     bar:Math.min(payback/24,1),bc:payback<6?'var(--gn)':payback<12?'var(--gold)':'var(--rd)'},
+    {t:'Net / Deal',
+     v:f(profitPerDeal,0)+' zł',
+     sub:'Чистий прибуток: '+fp(d.net_m),
+     bar:Math.max(d.net_m/100,0),bc:'var(--gn)'},
+    {t:'Rev / Employee',
+     v:f(revPerEmp,0)+' zł',
+     sub:''+totalTeam+' чол. · Profit/emp: '+f(profPerEmp,0)+' zł',
+     bar:Math.min(revPerEmp/200000,1),bc:'var(--cy)'},
+    {t:'DOL',
+     v:f(dol,2)+'x',
+     sub:'CM '+f(cm_total,0)+' / EBIT '+f(d.profit,0),
+     sub2:dol>3?'Висока чутливість до виручки':dol>1.5?'Помірний леверидж':'Низький леверидж',
+     bar:Math.min(dol/5,1),bc:dol>4?'var(--rd)':dol>2?'var(--gold)':'var(--gn)'},
+  ];
+
+  el('ueGrid').innerHTML=cards.map(function(cd){
+    return '<div class="ue-card">'+
+      '<div class="ue-title">'+cd.t+'</div>'+
+      '<div class="ue-val" style="color:'+cd.bc+'">'+cd.v+'</div>'+
+      '<div class="ue-sub">'+cd.sub+'</div>'+
+      (cd.sub2?'<div class="ue-sub" style="color:var(--di);margin-top:2px">'+cd.sub2+'</div>':'')+
+      '<div class="ue-bar"><div class="ue-fill" style="width:'+Math.min(cd.bar*100,100)+'%;background:'+cd.bc+'"></div></div>'+
+    '</div>';
+  }).join('');
+
+  // Funnel SVG
+  var stages=[
+    {l:'Ліди',v:d.leads,c:'#4ecbcb'},
+    {l:'КЕВ (10%)',v:Math.round(d.leads*0.1),c:'#e8a84a'},
+    {l:'Угоди ('+fp(d.conv)+')',v:d.deals,c:'#5ecb8f'},
+  ];
+  var maxV=stages[0].v||1;
+  var W=380,H=200,fEls=[];
+  var rowH=50,gap=12,topW=W-40,minW=80;
+  stages.forEach(function(s,i){
+    var r0=Math.max(s.v/maxV,.06);
+    var r1=i<stages.length-1?Math.max(stages[i+1].v/maxV,.06):r0*.4;
+    var y0=i*(rowH+gap), y1=y0+rowH;
+    var tw=minW+(topW-minW)*r0, bw=minW+(topW-minW)*r1;
+    var xl=(W-tw)/2,xr=xl+tw,nxl=(W-bw)/2,nxr=nxl+bw;
+    fEls.push(mk('path',{d:'M'+xl+' '+y0+' L'+xr+' '+y0+' L'+nxr+' '+y1+' L'+nxl+' '+y1+' Z',fill:clr(s.c,.15),stroke:s.c,'stroke-width':'1.5','stroke-linejoin':'round'}));
+    fEls.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',x:W/2,y:y0+rowH/2-8,fill:s.c,'font-size':'13','font-weight':'700','font-family':'DM Mono,monospace'},f(s.v,0)));
+    fEls.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',x:W/2,y:y0+rowH/2+8,fill:'#8a93b0','font-size':'10'},s.l));
+  });
+  var totalH=stages.length*(rowH+gap)-gap;
+  el('ueFunnelSvg').setAttribute('viewBox','0 0 '+W+' '+totalH);
+  setSvg('ueFunnelSvg',fEls);
+
+  // LTV vs CAC bar chart — fixed sizing
+  var ltvItems=[
+    {l:'CAC',        v:cac_real,     c:'#e06b6b', note:'вартість залучення кл.'},
+    {l:'Cost/Deal',  v:costPerDeal,  c:'#e8a84a', note:'витрати на закриту угоду'},
+    {l:'Gross/Deal', v:grossPerDeal, c:'#5b9dd9', note:'валовий прибуток з угоди'},
+    {l:'LTV gross',  v:ltv_gr,       c:'#c8a96e', note:dealsLifetime+' угод × Gross'},
+    {l:'LTV net',    v:ltv_net,      c:'#5ecb8f', note:dealsLifetime+' угод × Net'},
+  ];
+  var bH=26, bG=14, lW2=76, rPad=8, topPad=16, botPad=36;
+  var totalRows=ltvItems.length;
+  var H2=topPad + totalRows*(bH+bG) - bG + botPad;
+  var W2=340;
+  var avW2=W2-lW2-rPad-60; // leave 60px for value labels on right
+  var mxV=Math.max.apply(null,ltvItems.map(function(x){return x.v||1;}));
+  var lEls=[];
+
+  // title line per bar
+  ltvItems.forEach(function(it,i){
+    var y=topPad+i*(bH+bG);
+    var bw=Math.max(avW2*(it.v/mxV),2);
+
+    // track
+    lEls.push(mk('rect',{x:lW2,y:y,width:avW2,height:bH,rx:'4',
+      fill:'rgba(255,255,255,.04)'}));
+    // bar
+    lEls.push(mk('rect',{x:lW2,y:y,width:bw,height:bH,rx:'4',
+      fill:clr(it.c,.75)}));
+
+    // label (left)
+    lEls.push(mk('text',{'text-anchor':'end','dominant-baseline':'middle',
+      x:lW2-6,y:y+bH/2,fill:it.c,'font-size':'10','font-weight':'700',
+      'font-family':'DM Mono,monospace'},it.l));
+
+    // value (right of bar)
+    lEls.push(mk('text',{'dominant-baseline':'middle',
+      x:lW2+avW2+6,y:y+bH/2,fill:it.c,'font-size':'10','font-weight':'700',
+      'font-family':'DM Mono,monospace'},f(it.v,0)+' zł'));
+
+    // note inside bar if wide enough
+    if(bw>50){
+      lEls.push(mk('text',{x:lW2+6,'dominant-baseline':'middle',y:y+bH/2,
+        fill:'rgba(0,0,0,.6)','font-size':'8','font-family':'DM Mono,monospace'},it.note));
+    }
+  });
+
+  // bottom annotation — 3 KPIs
+  var annY=topPad+totalRows*(bH+bG)+8;
+  var kpis=['LTV/CAC: '+f(ltvCac,1)+'x', 'Payback: '+f(payback,1)+'м', 'DOL: '+f(dol,2)+'x'];
+  var kpiX=0;
+  kpis.forEach(function(txt,i){
+    var kpiW=W2/3;
+    lEls.push(mk('rect',{x:kpiX+4,y:annY,width:kpiW-8,height:22,rx:'4',
+      fill:'rgba(255,255,255,.04)',stroke:'rgba(255,255,255,.08)','stroke-width':'1'}));
+    lEls.push(mk('text',{'text-anchor':'middle','dominant-baseline':'middle',
+      x:kpiX+kpiW/2,y:annY+11,
+      fill:i===0?(ltvCac>=3?'var(--gn)':'var(--rd)'):i===1?'var(--gold)':'var(--cy)',
+      'font-size':'10','font-weight':'700','font-family':'DM Mono,monospace'},txt));
+    kpiX+=kpiW;
+  });
+
+  var ltvSvgEl=el('ltvSvg');
+  ltvSvgEl.setAttribute('viewBox','0 0 '+W2+' '+H2);
+  setSvg('ltvSvg',lEls);
+}
+
+// ════ SAVE / LOAD ══════════════════════════════════════════════════════════
+var IDS=['i_rev','i_profit','i_deal','i_deals','i_cogs_p','i_fixed','i_sales_p','i_svc_p','i_growth','i_leads','i_conv','i_disc','d_cogs_p','d_fixed','d_sales_p','d_svc_p','d_mkt_a','ue_new_clients','ue_deals_lifetime','ue_retention','ue_team_sales','ue_team_exec','ue_team_mkt','ue_team_admin'];
+var DEFS={};
+IDS.forEach(function(id){var e=el(id);if(e)DEFS[id]=e.value;});
+
+// ════ URL SHARING ═══════════════════════════════════════════════════════════
+function getDataObj(){
+  var d={};
+  IDS.forEach(function(id){var e=el(id);if(e)d[id]=e.value;});
+  d._capex=JSON.parse(JSON.stringify(CAPEX));
+  d._costModel=COST_MODEL;
+  return d;
+}
+
+function shareURL(){
+  var data   = getDataObj();
+  var json   = JSON.stringify(data);
+  var b64    = btoa(unescape(encodeURIComponent(json)));
+  var fullURL= location.href.split('#')[0]+'#data='+b64;
+
+  // Build tiny redirect HTML shortcut (~300 bytes)
+  var today  = new Date();
+  var ds     = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  var shortHTML = '<!DOCTYPE html><html><head>'
+    +'<meta charset="UTF-8">'
+    +'<meta http-equiv="refresh" content="0;url='+fullURL+'">'
+    +'<title>BOKI GROUP — Звіт '+ds+'</title>'
+    +'<style>body{background:#0e0f12;color:#c8a96e;font-family:sans-serif;'
+    +'display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;gap:12px}'
+    +'a{color:#c8a96e;font-size:14px}</style>'
+    +'</head><body>'
+    +'<div style="font-size:22px;font-weight:900;letter-spacing:.1em">BOKI GROUP</div>'
+    +'<div style="font-size:11px;color:#6a7090">Відкриваємо звіт…</div>'
+    +'<a href="'+fullURL+'">Натисни якщо не відкрилось</a>'
+    +'</body></html>';
+
+  // Download the shortcut file
+  var blob = new Blob([shortHTML], {type:'text/html;charset=utf-8'});
+  var link = document.createElement('a');
+  link.href= URL.createObjectURL(blob);
+  link.download='BOKI_Звіт_'+ds+'.html';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(function(){ URL.revokeObjectURL(link.href); }, 1000);
+
+  // Show toast confirmation
+  el('stUrl').textContent = 'BOKI_Звіт_'+ds+'.html — '+Math.round(shortHTML.length/1024*10)/10+' KB';
+  el('stCopyBtn').textContent = '✓ Скачано';
+  el('stCopyBtn').onclick = null; // disable copy on this toast
+  el('shareToast').classList.add('on');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(closeToast, 4000);
+}
+
+function copyURL(){} // kept for compatibility
+
+function closeToast(){
+  el('shareToast').classList.remove('on');
+  el('stCopyBtn').onclick = copyURL;
+}
+
+function loadFromURL(){
+  try{
+    var hash=location.hash;
+    if(!hash||hash.indexOf('#data=')<0)return false;
+    var b64=hash.replace('#data=','');
+    var json=decodeURIComponent(escape(atob(b64)));
+    var d=JSON.parse(json);
+    IDS.forEach(function(id){if(d[id]!==undefined){var e=el(id);if(e)e.value=d[id];}});
+    if(d._capex&&Array.isArray(d._capex)&&d._capex.length>0) CAPEX=d._capex;
+    if(d._costModel) COST_MODEL=d._costModel;
+    return true;
+  }catch(e){console.warn('URL load failed:',e);return false;}
+}
+
+function saveData(){
+  var d={};
+  IDS.forEach(function(id){var e=el(id);if(e)d[id]=e.value;});
+  d._capex=JSON.parse(JSON.stringify(CAPEX));
+  try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}
+  var m=el('savedMsg');m.classList.add('on');setTimeout(function(){m.classList.remove('on');},2000);
+}
+
+function loadData(){
+  try{
+    var r=localStorage.getItem(STORE);if(!r)return;
+    var d=JSON.parse(r);
+    IDS.forEach(function(id){if(d[id]!==undefined){var e=el(id);if(e)e.value=d[id];}});
+    if(d._capex&&Array.isArray(d._capex)&&d._capex.length>0) CAPEX=d._capex;
+    // sync dept fields from main inputs if not saved separately
+    if(!d['d_cogs_p']){
+      var cp=el('i_cogs_p'); var dp=el('d_cogs_p');
+      if(cp&&dp) dp.value=cp.value;
+    }
+    if(!d['d_sales_p']){
+      var sp=el('i_sales_p'); var dsp=el('d_sales_p');
+      if(sp&&dsp) dsp.value=sp.value;
+    }
+    if(!d['d_svc_p']){
+      var svp=el('i_svc_p'); var dsvp=el('d_svc_p');
+      if(svp&&dsvp) dsvp.value=svp.value;
+    }
+    if(!d['d_fixed']){
+      var fx=el('i_fixed'); var dfx=el('d_fixed');
+      if(fx&&dfx) dfx.value=fx.value;
+    }
+  }catch(e){}
+}
+
+function resetData(){
+  if(!confirm('Скинути до початкових значень?'))return;
+  IDS.forEach(function(id){var e=el(id);if(e&&DEFS[id]!==undefined)e.value=DEFS[id];});
+  try{localStorage.removeItem(STORE);}catch(e){}
+  run();
+}
+
+var _t;
+function autoSave(){clearTimeout(_t);_t=setTimeout(function(){try{var d={};IDS.forEach(function(id){var e=el(id);if(e)d[id]=e.value;});localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}},1000);}
+
+// URL has priority over localStorage
+if(!loadFromURL()) loadData();
+renderCapexTable();
+run();
+</script>
+</body>
+</html>
